@@ -5,9 +5,11 @@
 \alias{exp_age_ef}
 \title{Age Effect}
 \usage{
-exp_age_ef(n_age, min_rate = 0.00025, rr = 10)
+exp_age_ef(age, n_age, min_rate = 0.00025, rr = 10)
 }
 \arguments{
+\item{age}{index of age groups}
+
 \item{n_age}{number of age groups}
 
 \item{min_rate}{rate in the first age group}
@@ -15,7 +17,7 @@ exp_age_ef(n_age, min_rate = 0.00025, rr = 10)
 \item{rr}{ratio of the rate in the last age group to that in the first age group}
 }
 \value{
-a function that takes integer indices of age groups and returns the logarithmic rates
+age-specific disease rate
 }
 \description{
 Age Effect

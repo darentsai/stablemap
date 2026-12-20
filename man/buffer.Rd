@@ -18,7 +18,7 @@ buffer(data, ref, buffvar, timevar, sdist, tdist)
 \item{sdist, tdist}{buffer sizes for space (in meters) and time}
 }
 \value{
-the design matrix for buffers
+input data with buffered columns
 }
 \description{
 Create Circular Buffers

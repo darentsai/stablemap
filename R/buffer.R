@@ -6,13 +6,13 @@
 #' @param timevar time variable
 #' @param sdist,tdist buffer sizes for space (in meters) and time
 #'
-#' @return the design matrix for buffers
+#' @return input data with buffered columns
 #'
 #' @export
 #'
 buffer <- function(data, ref, buffvar, timevar, sdist, tdist) {
 
-  dat0 <- data
+  output <- data
   if(!is(data, "sf")) data <- sf::st_as_sf(data)
   if(!is(ref, "sf")) ref <- sf::st_as_sf(ref)
 
@@ -35,6 +35,6 @@ buffer <- function(data, ref, buffvar, timevar, sdist, tdist) {
   }, sdist, tdist)
 
   buffname <- paste0(buffvar, "_buffer", seq_len(ncol(res)))
-  dat0[buffname] <- res[ , , drop = TRUE]
-  return(dat0)
+  output[buffname] <- drop(res)
+  return(output)
 }

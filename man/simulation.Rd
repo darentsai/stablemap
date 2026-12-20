@@ -12,17 +12,19 @@
 st_risk(
   s,
   t,
-  age,
-  c1,
-  c2 = c1,
-  c_start,
-  c_end,
-  bw_stat,
-  bw_dyn,
-  anis_stat = c(0, 1),
-  anis_dyn = c(0, 1),
-  rr_stat,
-  rr_dyn,
+  base_rate,
+  ps,
+  pt,
+  pst_start,
+  pst_end,
+  bw_s,
+  bw_t,
+  bw_st,
+  anis_s = c(0, 1),
+  anis_st = c(0, 1),
+  rr_s,
+  rr_t,
+  rr_st,
   t_lim,
   t_turn,
   t_par,
@@ -31,8 +33,7 @@ st_risk(
   arm_tight,
   arm_eye,
   arm_rot,
-  age_fun,
-  scenario
+  interact_mode = 0
 )
 
 st_risk1(...)
@@ -55,27 +56,31 @@ st_risk4(
 
 \item{t}{index of time groups (a vector)}
 
-\item{age}{index of age groups (a single value)}
+\item{base_rate}{baseline rate}
 
-\item{c1}{center of the first static hotspot}
+\item{ps}{center of the spatial cluster(s)}
 
-\item{c2}{center of the second static hotspot}
+\item{pt}{center of the temporal trend}
 
-\item{c_start}{starting center of the dynamic hotspot}
+\item{pst_start}{starting center of the spatiotemporal cluster}
 
-\item{c_end}{ending center of the dynamic hotspot}
+\item{pst_end}{ending center of the spatiotemporal cluster}
 
-\item{bw_stat}{bandwidth of the static hotspot(s)}
+\item{bw_s}{bandwidth of the spatial cluster(s)}
 
-\item{bw_dyn}{bandwidth of the dynamic hotspot}
+\item{bw_t}{bandwidth of the temporal trend}
 
-\item{anis_stat}{anisotropy parameters of the static hotspot(s); see notes of \code{\link[gstat:vgm]{gstat::vgm()}}}
+\item{bw_st}{bandwidth of the spatiotemporal cluster}
 
-\item{anis_dyn}{anisotropy parameters of the dynamic hotspot; see notes of \code{\link[gstat:vgm]{gstat::vgm()}}}
+\item{anis_s}{anisotropy parameters of the spatial cluster(s); see notes of \code{\link[gstat:vgm]{gstat::vgm()}}}
 
-\item{rr_stat}{ratio of the highest and lowest disease rates for the static hotspot(s)}
+\item{anis_st}{anisotropy parameters of the spatiotemporal cluster; see notes of \code{\link[gstat:vgm]{gstat::vgm()}}}
 
-\item{rr_dyn}{ratio of the highest and lowest disease rates for the dynamic hotspot}
+\item{rr_s}{ratio of the highest and lowest disease rates for the spatial cluster(s)}
+
+\item{rr_t}{ratio of the highest and lowest disease rates for the temporal trend}
+
+\item{rr_st}{ratio of the highest and lowest disease rates for the spatiotemporal cluster}
 
 \item{t_lim}{time limits}
 
@@ -89,13 +94,12 @@ st_risk4(
 
 \item{arm_tight}{spiral tightness parameter}
 
-\item{arm_eye}{size of the spiral center as a fraction of \code{bw_dyn}}
+\item{arm_eye}{size of the spiral center as a fraction of \code{bw_st}}
 
 \item{arm_rot}{angular velocity of the spinning spiral (in degrees per unit time)}
 
-\item{age_fun}{a function of age that outputs age-specific baseline rates (in log scale)}
-
-\item{scenario}{simulation scenario
+\item{interact_mode}{mode of space-time interaction:
+0. none
 \enumerate{
 \item convergence–dissipation
 \item outward rippling
@@ -106,7 +110,7 @@ st_risk4(
 \item{...}{arguments to be passed to \code{st_risk()}}
 }
 \value{
-a matrix of disease rates in log scale
+a \eqn{s \times t} matrix of disease rates
 }
 \description{
 Spatiotemporal Risk Simulation
