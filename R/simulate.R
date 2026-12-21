@@ -17,9 +17,13 @@ shift_center <- function(p1, p2, t, t_lim) {
   return(p)
 }
 
-gauss2d <- function(s, c0, bw, anis) {
-  theta <- geosphere::bearing(s, c0)
-  d <- sp::spDists(s, c0)
+gauss1d <- function(x, x0, bw) {
+  exp(-(x - x0)^2 / bw)
+}
+
+gauss2d <- function(x, x0, bw, anis) {
+  theta <- geosphere::bearing(x, x0)
+  d <- sp::spDists(x, x0)
   dd <- dist_ellipse(d, theta, anis)
   exp(-dd^2 / (bw / anis[2]))
 }
@@ -123,7 +127,7 @@ st_risk <- function(s, t, base_rate,
   eff_s1 <- log(rr_s[1]) * gauss2d(s, ps[1, ], bw = bw_s[1], anis = anis_s[[1]])
   eff_s2 <- log(rr_s[2]) * gauss2d(s, ps[2, ], bw = bw_s[2], anis = anis_s[[2]])
   eff_s <- (eff_s1 + eff_s2) / 2
-  eff_t <- log(rr_t) * exp(-(t - pt)^2 / bw_t)
+  eff_t <- log(rr_t) * gauss1d(t, pt, bw = bw_t)
   eff_main <- matrix(eff_s, length(s), length(t)) +
               matrix(eff_t, length(s), length(t), byrow = TRUE)
 
