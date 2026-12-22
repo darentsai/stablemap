@@ -48,7 +48,7 @@ st_rand_surface <- function(sgrid, tgrid, vgrid = c(-1, 1),
                             anis_angle = 1:180, anis_ratio = 1,
                             sbw, tbw, n = 101, seed) {
 
-  if(!is(sgrid, "Spatial")) sgrid <- as(sgrid, "Spatial")
+  sgrid <- check_spatial(sgrid)
   if(!missing(seed)) set.seed(seed)
 
   sx <- sample(length(sgrid), n, replace = TRUE)
@@ -58,8 +58,7 @@ st_rand_surface <- function(sgrid, tgrid, vgrid = c(-1, 1),
   rx <- sample(   anis_ratio, n, replace = TRUE)
 
   function(s, t) {
-    if(!is(s, "Spatial")) s <- as(s, "Spatial")
-
+    s <- check_spatial(s)
     Map(\(si, ti, vi, ai, ri) {
       ss <- gauss2d(s, sgrid[si, ], bw = sbw, anis = c(ai, ri))
       tt <- exp(-(t - ti)^2 / tbw)
@@ -115,8 +114,10 @@ st_risk <- function(s, t, base_rate,
                     n_arm, arm_bw, arm_tight, arm_eye, arm_rot,
                     interact_mode = 0) {
 
-  if(!is(s, "Spatial")) s <- as(s, "Spatial")
-  if(!is(ps, "Spatial")) ps <- as(ps, "Spatial")
+  s <- check_spatial(s)
+  ps <- check_spatial(ps)
+  pst_start <- check_spatial(pst_start)
+  pst_end <- check_spatial(pst_end)
 
   ps <- ps[rep_len(seq_along(ps), 2), ]
   bw_s <- rep_len(bw_s, 2)

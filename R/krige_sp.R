@@ -22,7 +22,7 @@ krige_sp <- function(formula, data, model, errorVar, min.nug = 0) {
   mf[[1L]] <- quote(stats::model.frame)
   mf <- eval(mf, parent.frame())
 
-  if(!inherits(data, "Spatial")) data <- as(data, "Spatial")
+  data <- check_spatial(data)
   data <- as(data, sub("DataFrame$", "", class(data)))
   dmat <- stats::model.matrix(formula, mf)
   nug <- pmax(get_nugget(model), min.nug)
@@ -62,7 +62,7 @@ predict.spkrige <- function(object, newdata, computeVar = FALSE, ...) {
   model <- object$model
   n <- length(data)
 
-  if(!inherits(newdata, "Spatial")) newdata <- as(newdata, "Spatial")
+  newdata <- check_spatial(newdata)
   dmat.new <- stats::model.matrix(stats::update(formula, NULL ~ .), newdata)
   d0 <- sp::spDists(data, newdata)
   d0[d0 == 0] <- near0

@@ -13,8 +13,8 @@
 buffer <- function(data, ref, buffvar, timevar, sdist, tdist) {
 
   output <- data
-  if(!is(data, "sf")) data <- sf::st_as_sf(data)
-  if(!is(ref, "sf")) ref <- sf::st_as_sf(ref)
+  data <- check_sf(data)
+  ref <- check_sf(ref)
 
   g1 <- sf::st_geometry(data); g1x <- unique(g1)
   g2 <- sf::st_geometry(ref); g2x <- unique(g2)
