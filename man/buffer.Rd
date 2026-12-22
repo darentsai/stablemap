@@ -9,7 +9,7 @@ buffer(data, ref, buffvar, timevar, sdist, tdist)
 \arguments{
 \item{data}{data for which buffers need to be added}
 
-\item{ref}{data used as a reference to generate buffers}
+\item{ref}{background data used to generate buffers}
 
 \item{buffvar}{variable for which buffers are created}
 

@@ -24,7 +24,8 @@ Imports:
     spacetime,
     geosphere,
     dplyr,
-    ggplot2
+    ggplot2,
+    purrr
 LinkingTo: Rcpp, RcppEigen
 Depends: R (>= 4.1.0)
 Suggests: 

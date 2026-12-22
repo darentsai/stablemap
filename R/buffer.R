@@ -1,7 +1,7 @@
 #' Create Circular Buffers
 #'
 #' @param data data for which buffers need to be added
-#' @param ref data used as a reference to generate buffers
+#' @param ref background data used to generate buffers
 #' @param buffvar variable for which buffers are created
 #' @param timevar time variable
 #' @param sdist,tdist buffer sizes for space (in meters) and time
@@ -23,18 +23,22 @@ buffer <- function(data, ref, buffvar, timevar, sdist, tdist) {
   t2 <- ref[[timevar]]
   indx <- cbind(match(g1, g1x), match(t1, t1x))
 
-  res <- mapply(\(ds, dt) {
+  buffcol <- Map(\(ds, dt) {
     buff <- sapply(t1x, \(t) {
-      refx <- ref[t2 >= t - dt & t2 <= t + dt, ]
-      pos <- match(st_geometry(refx), g2x)
+      ref1 <- ref[t2 >= t - dt & t2 <= t + dt, ]
+      pos <- match(sf::st_geometry(ref1), g2x)
       apply(dmat, 1, \(d) {
-        mean(refx[[buffvar]][d[pos] < ds], na.rm = TRUE)
+        ref2 <- ref1[d[pos] < ds, buffvar, drop = FALSE]
+        as.list(
+          colMeans(sf::st_drop_geometry(ref2), na.rm = TRUE)
+        )
       })
     })
-    return(buff[indx])
-  }, sdist, tdist)
+    purrr::list_transpose(buff[indx])
+  }, sdist, tdist) |>
+    purrr::imap_dfc(~ setNames(as.data.frame(.x),
+                               paste0(names(.x), "_buffer", .y)))
 
-  buffname <- paste0(buffvar, "_buffer", seq_len(ncol(res)))
-  output[buffname] <- drop(res)
+  output[names(buffcol)] <- buffcol
   return(output)
 }
