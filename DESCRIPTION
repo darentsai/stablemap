@@ -25,7 +25,9 @@ Imports:
     geosphere,
     dplyr,
     ggplot2,
-    purrr
+    purrr,
+    rlang,
+    tidyselect
 LinkingTo: Rcpp, RcppEigen
 Depends: R (>= 4.1.0)
 Suggests: 

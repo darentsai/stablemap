@@ -2,8 +2,8 @@
 #'
 #' @param data data for which buffers need to be added
 #' @param ref background data used to generate buffers
-#' @param buffvar variable for which buffers are created
-#' @param timevar time variable
+#' @param buffvar <[`tidy-select`][tidyselect::language]> variables for which buffers are created
+#' @param timevar <[`tidy-select`][tidyselect::language]> time variable
 #' @param sdist,tdist buffer sizes for space (in meters) and time
 #'
 #' @return input data with buffered columns
@@ -15,6 +15,14 @@ buffer <- function(data, ref, buffvar, timevar, sdist, tdist) {
   output <- data
   data <- check_sf(data)
   ref <- check_sf(ref)
+
+  buffvar <- names(tidyselect::eval_select(rlang::enquo(buffvar), data = ref))
+  timevar <- names(tidyselect::eval_select(rlang::enquo(timevar), data = ref))
+
+  if(length(timevar) != 1) {
+    rlang::abort(c("`timevar` must specify a single column.",
+                   "x" = sprintf("%d columns selected.", length(timevar))))
+  }
 
   g1 <- sf::st_geometry(data); g1x <- unique(g1)
   g2 <- sf::st_geometry(ref); g2x <- unique(g2)

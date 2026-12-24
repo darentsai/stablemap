@@ -11,9 +11,9 @@ buffer(data, ref, buffvar, timevar, sdist, tdist)
 
 \item{ref}{background data used to generate buffers}
 
-\item{buffvar}{variable for which buffers are created}
+\item{buffvar}{<\code{\link[tidyselect:language]{tidy-select}}> variables for which buffers are created}
 
-\item{timevar}{time variable}
+\item{timevar}{<\code{\link[tidyselect:language]{tidy-select}}> time variable}
 
 \item{sdist, tdist}{buffer sizes for space (in meters) and time}
 }
